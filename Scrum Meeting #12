@@ -1,17 +1,16 @@
 Date: December 13, 2026
-Meeting #: 12
 Members Present: Braeden Perez, James Rizzo, Evan Belmont, Ian Mejia Gomez
 What We Discussed and Worked On
 Worked on the IntelliGrade program, which is designed to help Professor McNamara grade student homework submissions.
-Added a new export_answers.py file to the project to allow student answers to be exported into a CSV file for manual review.
-Created a feature that reads student submission files and extracts each student's ID, question ID, code answer, and written explanation.
-Connected the new export program to the existing grade_submissions.py file so it could use the submission-parsing function.
-Added error handling to skip submissions that could not be read and report which files were skipped.
-Made it possible to save the exported answers into a CSV file, making it easier for the professor to review student responses outside the grading program.
-Merged the new export_answers.py feature into the main GitHub branch after it was completed.
+Created a new export_answers.py file to allow the professor to export student answers into a single CSV file for manual review.
+Added the ability to export student IDs, question IDs, R code, and written explanations without requiring a solution key.
+Connected the new export program to the existing grade_submissions.py file to read and extract information from student submissions.
+Added error handling to skip files that could not be read and report which submissions were skipped.
+Made it possible to save the exported answers into a CSV file, allowing the professor to review student work more easily.
+Successfully merged Pull Request #2 into the main GitHub branch, adding the new export feature to the project.
 Our Next Steps
 Test the new CSV export feature using additional student submissions.
-Mae sure student answers and explanations are exported correctly.
+Make sure student IDs, question IDs, code, and explanations export correctly.
 Continue testing the IntelliGrade program and fixing any issues that come up.
 Review the program's features and make any final improvements.
 Prepare the completed project for the final presentation.
