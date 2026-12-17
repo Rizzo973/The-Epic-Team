@@ -1,38 +1,44 @@
-HOW TO TEST OUR ASSIGNMENT REVIEW PROGRAM
+INTELLIGRADE GRADER: TESTING GUIDE
 
-What it does:
-The program reads student answers from text files, compares
-their code with an answer key, and saves results in a CSV.
-It does not execute student code.
+What it does
+------------
+The Python grader compares structured student text submissions with a JSON
+answer key and writes question-level results to a CSV. It compares code as
+text; it does not execute student code. An instructor should review answers
+that differ from the key.
 
-REQUIREMENTS:
-If u dont have python 3 it wouldn't run
+Requirements
+------------
+- Python 3
+- No third-party Python packages
 
-Steps:
-1. Download the repository using Code > Download ZIP.
-2. Extract the ZIP.
-3. Open the extracted project folder.
-4. Open a terminal in the folder containing grade_submissions.py.
-5. Run this command:
+Run the demo
+------------
+From the repository root, run:
+
 python grade_submissions.py --submissions assignment-automation-starter/submissions --key assignment-automation-starter/solution_key.json --output results/grades.csv
 
-Expected results for DEMO001:
-Q1: matches_key, 1 point.
-Q2: review_needed, 0 points.
-Q3: missing, 0 points.
+The included demo submission uses student ID DEMO001. Expected results:
+- Q1: matches_key, 1 point
+- Q2: review_needed, 0 points
+- Q3: missing, 0 points
 
-Try your own submission:
-Copy demo_student.txt in the submissions folder.
-Give the copy a different filename and STUDENT_ID.
-Change the answers but keep all marker lines.
-Run the command again.
+Open results/grades.csv in a spreadsheet program to review the output. Each
+run replaces that file.
 
-Important:
-Different code can still be correct even if it does not
-match the key. An instructor must review the results.
-Running again replaces the previous results CSV.
+Try another submission
+----------------------
+1. Copy submissions/demo_student.txt and give the copy a new filename.
+2. Change STUDENT_ID and edit the answers.
+3. Keep all QUESTION:, CODE:, END_CODE, EXPLANATION:, and END_EXPLANATION
+   marker lines unchanged.
+4. Run the command above again.
 
-Feedback for our group:
+Different code can still be correct even if it does not match the key. Review
+each review_needed result before deciding a score.
+
+Feedback for the project team
+-----------------------------
 - Did the program run?
 - Were the instructions clear?
 - Did the results match what you expected?

@@ -1,112 +1,81 @@
-HOW TO GRADE SUBMISSIONS WITH THE ASSIGNMENT GRADER
+# The Epic Team
 
-WHAT THE PRPOGRAM DOES
-This program reads student answer files and compares each answer key, and creates
-spreadsheet of results. It doesnt run student code. It just compares text.
+IntelliGrade is a project for organizing text-based grading. The repository
+contains a browser demo and a Python command-line grader.
 
-SETUP
+## Try the browser demo
 
-1. Install python 3 from https://www.python.org/downloads/
-2. Download our project from Github, Download it as zip and then extract it
+Open the deployed app: <https://rizzo973.github.io/The-Epic-Team/>
 
-EVERY TIME YOU GRADE
-1. Put the students in a .txt files in this folder: assignment-automation-starter\assignment-automation-starter\submissions
-2. Open the main project folder (The one that contains grade_submissions.py) in File Explorer
-3. Click the address bar at the top and type powershell and press enter
-4. Copy this command, paste it in the pSowershell window:
-python grade_submissions.py --submissions assignment-automation-starter/assignment-automation-starter/submissions --key assignment-automation-starter/solution_key.json --output results/grades.csv
-5. Something its going to appear like "Wrote X rows to results\grades.csv"
-6. Open the results. Choose ONE of these:
+The demo includes a sample World Capitals assignment, an answer key, and
+synthetic submissions. You can also create an assignment, import supported text
+or document files, review suggested scores, and export a CSV. Refreshing the
+page resets the demo.
 
-   Option A (recommended) - open in Excel. Type this and press Enter:
-   start results/grades.csv
+## Project presentation
 
-   Option B - show a quick table in PowerShell. Paste this and press Enter:
-   Import-Csv results/grades.csv Format-Table submission_file, question_id, status, points_earned, note -AutoSize
-BOTH OPTIONS SHOWS THE SAME RESULT
+[View or download the IntelliGrade presentation](docs/presentations/IntelliGrade_Presentation.pdf).
 
-HOW TO GRADE SUBMISSIONS WITH THE ASSIGNMENT GRADER
+## Run the Python grader
 
-WHAT THE PROGRAM DOES
-This program reads student answer files, compares each answer to
-the answer key, and creates a spreadsheet of results.
-It does NOT run student code. It only compares text.
+The command-line grader reads structured `.txt` submissions and a JSON answer
+key, then writes question-level results to a CSV. It compares submitted code as
+text and **does not execute student code**. Different but correct answers may
+need instructor review.
 
-ONE-TIME SETUP
-1. Install Python 3 from https://www.python.org/downloads/
-   IMPORTANT: on the first install screen, tick the box
-   "Add python.exe to PATH" before clicking Install.
-2. Download our project from GitHub (Code > Download ZIP),
-   then right-click the ZIP and choose Extract All.
+Requirements: Python 3. No third-party packages are needed.
 
-HOW STUDENTS SUBMIT
-- Students copy assignment-automation-starter\student_answer_template.txt
-  and rename it (for example, with their name or ID).
-- They replace REPLACE_WITH_YOUR_ID with their student ID and type
-  their code between CODE: and END_CODE for each question.
-- They must NOT delete or change the marker lines
-  (QUESTION:, CODE:, END_CODE, EXPLANATION:, END_EXPLANATION).
+From the repository root, run:
 
-EVERY TIME YOU GRADE
-1. Put all the students' .txt files in this folder:
-   assignment-automation-starter\assignment-automation-starter\submissions
-2. Open the main project folder (the one that contains
-   grade_submissions.py) in File Explorer.
-3. Click the address bar at the top, type powershell, and press Enter.
-4. Copy this command, paste it into the PowerShell window
-   (right-click to paste), and press Enter:
+```bash
+python grade_submissions.py \
+  --submissions assignment-automation-starter/submissions \
+  --key assignment-automation-starter/solution_key.json \
+  --output results/grades.csv
+```
 
-   python grade_submissions.py --submissions assignment-automation-starter/assignment-automation-starter/submissions --key assignment-automation-starter/solution_key.json --output results/grades.csv
+The example submission is in `assignment-automation-starter/submissions/`.
+Expected statuses for `DEMO001` are:
 
-5. You should see a message like "Wrote X rows to results\grades.csv".
-   This grades every student at once.
-6. Open the results. Choose ONE of these:
+| Question | Status | Points |
+| --- | --- | ---: |
+| Q1 | `matches_key` | 1 |
+| Q2 | `review_needed` | 0 |
+| Q3 | `missing` | 0 |
 
-   Option A (recommended) - open in Excel. Type this and press Enter:
-   start results/grades.csv
+Open `results/grades.csv` in a spreadsheet program to review the output. Each
+run replaces that generated CSV. A checked-in example report is available at
+`results/example-grades.csv`.
 
-   Option B - show a quick table in PowerShell. Paste this and press Enter:
-   Import-Csv results/grades.csv | Format-Table submission_file, question_id, status, points_earned, note -AutoSize
+## Student submission format
 
-   Both options show the same results.
-7. Check the results (see "WHAT TO DO AFTER GRADING" below),
-   then close Excel when you are done.
+Copy `assignment-automation-starter/student_answer_template.txt`, replace the
+student ID and placeholder answers, and save one `.txt` file per student in
+`assignment-automation-starter/submissions/`. Keep the `QUESTION:`, `CODE:`,
+`END_CODE`, `EXPLANATION:`, and `END_EXPLANATION` markers unchanged. See
+`assignment-automation-starter/TESTING_INSTRUCTIONS.txt` for the testing
+walkthrough.
 
-WHAT EACH COLUMN MEANS
-  submission_file  The name of the student's .txt file.
-  student_id       The ID the student typed in their file.
-  question_id      Which question the row is about (Q1, Q2, Q3...).
-  code             The code the student wrote for that question.
-  explanation      The student's explanation of their code.
-  status           The result for that question (see below).
-  points_earned    Points the program gave for that question.
-  points_possible  The most points that question is worth.
-  note             Extra information, such as why a file failed.
+## Export answers without grading
 
-WHAT THE RESULTS MEAN (the "status" column)
-  matches_key    The answer is exactly the same as the key. Full points.
-  review_needed  The answer is different from the key. 0 points for now.
-                 Please check it, because it may still be correct
-                 (for example, 4 + 3 instead of 3 + 4).
-  missing        The student left the answer blank. 0 points.
-  parse_error    The file could not be read, usually because a marker
-                 line was deleted. The "note" column explains why.
+To export submitted code and explanations for manual review:
 
+```bash
+python export_answers.py \
+  --submissions assignment-automation-starter/submissions \
+  --output results/answers.csv
+```
 
-WHAT TO DO AFTER GRADING
-- matches_key rows: nothing to do. Points are already given.
-- review_needed rows: read the student's code. If it is correct,
-  give the points yourself.
-- missing rows: the student did not answer. Nothing to do.
-- parse_error rows: the file could not be read, so NONE of that
-  student's questions were graded. A file with an error shows as
-  only ONE row, not one row per question. The note column says
-  where the problem is. Ask the student to fix their file and
-  resubmit, then run the program again.
+## Project files
 
+- `index.html` — static browser app used by GitHub Pages.
+- `grade_submissions.py` — command-line grader.
+- `export_answers.py` — submission-to-CSV exporter.
+- `assignment-automation-starter/` — sample questions, answer key, template,
+  testing instructions, and demo submission.
+- `docs/scrum-meetings/` — project meeting notes, numbered in order.
+- `docs/presentations/` — project presentation PDF.
+- `results/example-grades.csv` — example grading report.
 
-THINGS YOU SHOULD KNOW
-- You have to close the Spreadsheet in Excel before you run the program again,
-or its not going to be able to save the new results.
-- Each run replaces the previous results file.
-- To change the question or answers, edit assignment-automation-starter\solution_key.json in the notepad
+The solution key is labeled as an example. Review and adapt it before using the
+grader for real assignments.

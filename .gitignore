@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+# Generated grader output; keep the checked-in example report.
+results/grades.csv
+results/answers.csv
