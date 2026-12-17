@@ -1,0 +1,17 @@
+Date: December 16, 2026  
+Members Present: Braeden Perez, James Rizzo, Evan Belmont, Ian Mejia Gomez  
+What We Discussed and Worked On
+Reviewed our completed IntelliGrade website, which brings together the different features we developed throughout the semester.
+Discussed the website's main dashboard, which allows Professor McNamara to set up assignments, review grades, and export results.
+Reviewed the assignment creation feature, which allows the professor to enter an assignment name and upload or paste an answer key.
+Tested the student submission features, including the ability to upload student PDFs, RMarkdown files, and HTML files.
+Reviewed the automated grading system, which compares student answers against the answer key and provides suggested scores.
+Discussed the gradebook, where the professor can view student submissions, review grades, and export results into a CSV file.
+Reviewed the submission feedback feature, which allows the professor to compare individual student answers against the correct answers.
+Went through the different sections of the website to make sure the features worked together and provided an organized grading experience.
+Discussed how the completed website could help Professor McNamara save time when grading assignments and reviewing student work.
+Our Next Steps
+Make any final adjustments to the IntelliGrade website.
+Make sure the main features are ready to demonstrate during our presentation.
+Finalize our group presentation PowerPoint.
+Prepare to demonstrate the completed website and explain how it works to the class.
